@@ -1,0 +1,6 @@
+docs/
+tests/
+README.md
+AGENTS.md
+.git/
+.DS_Store

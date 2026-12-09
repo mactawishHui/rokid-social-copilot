@@ -1,6 +1,8 @@
 {
   "agentName": "秒回嘴替",
   "agentDesc": "Rokid 眼镜双阶段隐蔽社交提词 HUD：5ms 零卡顿接话缓冲 + 流式去 AI 味双策略嘴替",
+  "agentPrompt": "当用户说打开秒回嘴替、帮我面试提词、谈判嘴替、社交提词、酒局挡酒、亲戚催婚回复或英语会议急救时启动本智能体。",
+  "agentLogo": "assets/logo.png",
   "pages": [
     "pages/home/index",
     "pages/copilot/index",
@@ -11,7 +13,10 @@
   "widgets": [
     {
       "path": "widgets/copilot-card/index",
-      "family": "1x2"
+      "family": "1x2",
+      "placement": "persistent",
+      "displayName": "秒回嘴替",
+      "description": "显示当前社交场景、收音模式与高光复盘计数，快速进入隐蔽提词 HUD。"
     }
   ],
   "permissions": [
