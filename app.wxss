@@ -1,0 +1,56 @@
+/* Rokid AIUI Monochrome-Green Scientific Interface tokens (480x352 AR HUD).
+   Strict single green channel (#40ff5e) over transparent #000000 canvas.
+   Note: Native <button> components do not resolve CSS var(), so button styles
+   in page <style> blocks declare literal #40ff5e / rgba(64,255,94,...) values. */
+
+:root {
+  --g: #40ff5e;
+  --g-72: rgba(64, 255, 94, 0.72);
+  --g-48: rgba(64, 255, 94, 0.48);
+  --g-24: rgba(64, 255, 94, 0.24);
+  --g-12: rgba(64, 255, 94, 0.12);
+  --g-06: rgba(64, 255, 94, 0.06);
+
+  --ink: #40ff5e;
+  --ink-primary: rgba(64, 255, 94, 0.72);
+  --ink-secondary: rgba(64, 255, 94, 0.48);
+  --ink-disabled: rgba(64, 255, 94, 0.24);
+
+  --line-strong: rgba(64, 255, 94, 0.72);
+  --line-default: rgba(64, 255, 94, 0.48);
+  --line-muted: rgba(64, 255, 94, 0.24);
+  --line-trace: rgba(64, 255, 94, 0.12);
+
+  --surface-active: rgba(64, 255, 94, 0.12);
+  --surface-subtle: rgba(64, 255, 94, 0.06);
+  --bg-void: #000000;
+}
+
+.hud-pulse {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #40ff5e;
+  animation: sc-dot-pulse 0.9s ease-in-out infinite;
+}
+
+.hud-dot-2 {
+  animation-delay: 0.15s;
+}
+
+.hud-dot-3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes sc-dot-pulse {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}

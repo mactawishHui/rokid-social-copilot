@@ -1,0 +1,26 @@
+{
+  "agentName": "秒回嘴替",
+  "agentDesc": "Rokid 眼镜双阶段隐蔽社交提词 HUD：5ms 零卡顿接话缓冲 + 流式去 AI 味双策略嘴替",
+  "pages": [
+    "pages/home/index",
+    "pages/copilot/index",
+    "pages/scenes/index",
+    "pages/profile/index",
+    "pages/history/index"
+  ],
+  "widgets": [
+    {
+      "path": "widgets/copilot-card/index",
+      "family": "1x2"
+    }
+  ],
+  "permissions": [
+    "RECORD_AUDIO"
+  ],
+  "window": {
+    "navigationBarTitleText": "秒回嘴替",
+    "viewport": {
+      "width": "device-width"
+    }
+  }
+}
