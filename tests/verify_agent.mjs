@@ -110,9 +110,9 @@ assert.equal(cueDating.tag, '平淡爱好接话');
 
 console.log(`PASS [2/5]: <5ms Instant Cue & ICU Pinyin homophone matcher verified across all 6 scenes (${cueTypoSalary.latencyMs}ms).`);
 
-// 3. Verify Anti-AI-Slop Mouth Guard & Dual-Track Parser
+// 3. Verify Anti-AI-Slop Mouth Guard & Dual-Track Parser (including mid-stream holdback!)
 const sloppyRaw = `
-稳：作为一名求职者，非常感谢您的提问（微笑着）**建议您这样说：**「期望是结合我过去高并发业务增量定的，具体结构可以聊」
+稳：作为一名求职者（微笑着）**建议您这样说：**「期望是按业务增量定的，具体结构可谈」
 巧：你可以说：（轻声）“您这边同档位绩效包大致在什么区间呢？”
 `;
 const parsed = parseDualReplies(sloppyRaw);
@@ -120,9 +120,14 @@ assert.equal(parsed.skipped, false);
 assert.ok(!parsed.safe.includes('作为一名'), 'AI cliché must be stripped');
 assert.ok(!parsed.safe.includes('微笑'), 'Stage direction must be stripped');
 assert.ok(!parsed.safe.includes('**'), 'Markdown must be stripped');
+assert.equal(parsed.safe, '期望是按业务增量定的，具体结构可谈', 'Core safe speech must remain intact without over-stripping');
 assert.ok(parsed.safe.length <= 26, `Safe line exceeds 26 chars: ${parsed.safe}`);
 assert.ok(!parsed.witty.includes('你可以说'), 'Meta-instruction prefix must be stripped');
 assert.ok(parsed.witty.includes('绩效包'), 'Core witty content must remain');
+
+// Mid-stream partial AI cliché must NOT flash on AR HUD
+assert.equal(parseDualReplies('稳：作为一名求职', { streaming: true }).safe, '', 'Incomplete AI cliché must be held back mid-stream');
+assert.equal(parseDualReplies('稳：作为一名求职者（微', { streaming: true }).safe, '', 'Unclosed stage direction must be held back mid-stream');
 
 // Inline single-line fallback parsing
 const inlineParsed = parseDualReplies('稳：核心流程下周能上 巧：您想先保哪块范围？');

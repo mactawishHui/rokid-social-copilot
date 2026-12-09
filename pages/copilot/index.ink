@@ -240,7 +240,7 @@ export default {
           onDelta: (partial) => {
             if (this.exiting || currentTurn !== this.turnId) return;
             if (this.ignoreFilter && isSkipText(partial)) return;
-            const parsed = parseDualReplies(partial, { isEnglish: this.isEnglish });
+            const parsed = parseDualReplies(partial, { isEnglish: this.isEnglish, streaming: true });
             if (parsed.safe || parsed.witty) {
               this.setData({
                 safeText: parsed.safe || cue.fallbackSafe,

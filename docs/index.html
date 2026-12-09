@@ -650,8 +650,9 @@
 
       state.streamTimer = setInterval(() => {
         cursor += 4;
+        const done = cursor >= rawModelText.length;
         const partial = rawModelText.slice(0, cursor);
-        const parsed = parseDualReplies(partial, { isEnglish });
+        const parsed = parseDualReplies(partial, { isEnglish, streaming: !done });
         if (parsed.safe) {
           state.safeText = parsed.safe;
           $('text-safe').textContent = parsed.safe;
@@ -660,7 +661,7 @@
           state.wittyText = parsed.witty;
           $('text-witty').textContent = parsed.witty;
         }
-        if (cursor >= rawModelText.length) {
+        if (done) {
           clearInterval(state.streamTimer);
           state.streamTimer = null;
           $('hud-status').textContent = 'LIVE';
